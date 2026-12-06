@@ -1,65 +1,86 @@
-# Twitch 3DS
+<div align="center">
 
-Twitch homebrew client for **New Nintendo 3DS / New 2DS**: browse top streams,
-search, **live video playback** (hardware H.264 decoding via MVD) and **built-in
-chat** (read + send messages).
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
+  <img alt="Twitch 3DS — Live Twitch homebrew client for New 3DS / New 2DS" src="assets/banner-dark.svg" width="100%">
+</picture>
 
-![Twitch 3DS](icon.png)
+<br/>
+
+[![Release](https://img.shields.io/github/v/release/wk0t/Twitch3ds?style=flat-square&labelColor=0d1117&color=a855f7)](https://github.com/wk0t/Twitch3ds/releases/latest)
+[![Console](https://img.shields.io/badge/console-New%203DS%20%2F%202DS-0d1117?style=flat-square&labelColor=0d1117&color=22d3ee)](#new-3ds-hardware-optimization)
+[![Decoder](https://img.shields.io/badge/video-H.264%20MVD-0d1117?style=flat-square&labelColor=0d1117&color=6366f1)](#technical-architecture)
+[![Audio](https://img.shields.io/badge/audio-AAC--LC%20(Helix)-0d1117?style=flat-square&labelColor=0d1117&color=34d399)](#technical-architecture)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0d1117?style=flat-square&labelColor=0d1117&color=22c55e)](LICENSE)
+
+<p>
+  <a href="#features">Features</a> &nbsp;&middot;&nbsp;
+  <a href="#installation">Install</a> &nbsp;&middot;&nbsp;
+  <a href="#controls">Controls</a> &nbsp;&middot;&nbsp;
+  <a href="#signing-in-to-write-in-chat">Sign In</a> &nbsp;&middot;&nbsp;
+  <a href="#technical-architecture">Architecture</a> &nbsp;&middot;&nbsp;
+  <a href="#building-from-source">Build</a> &nbsp;&middot;&nbsp;
+  <a href="#troubleshooting">Troubleshooting</a>
+</p>
+
+</div>
+
+---
+
+Native **Twitch homebrew client** for **New Nintendo 3DS / New 2DS**: browse top live streams, search channels and games, watch **live video decoded in hardware (H.264 via MVD)** with AAC audio, and interact in **live IRC chat** on the bottom touch screen.
 
 ## Features
 
-- **Top streams** and **search** for channels/games (Twitch GQL API, JPEG thumbnails)
-- **Live stream playback**:
-  - New 3DS/2DS: 160p/360p/480p video decoded by the hardware H.264 chip (MVD) + AAC audio
-  - Old 3DS/2DS: audio-only mode (no MVD on those consoles)
-- **Twitch chat** on the bottom screen: instant anonymous read, sending messages
-  with an OAuth token (see below)
-- UI adapted to both screens: video on top, touch chat/navigation below
+| Feature | Details |
+| :--- | :--- |
+| **Browse &amp; Search** | Top live streams &amp; channel/game search via Twitch GQL API with JPEG thumbnails |
+| **Hardware Video (New 3DS/2DS)** | Live `160p` / `360p` / `480p` H.264 playback decoded by the hardware **MVD** chip + fixed-point AAC audio |
+| **Old 3DS / 2DS Fallback** | Automatic **audio-only** mode (Old 3DS/2DS hardware lacks the MVD video chip) |
+| **Dual-Screen UI** | Widescreen video on top; touch navigation &amp; live Twitch chat on bottom |
+| **Live Chat** | Instant anonymous reading; send messages after signing in with Twitch's official device flow |
+| **In-App Updater** | Checks [GitHub Releases](https://github.com/wk0t/Twitch3ds/releases) at startup — press **`R`** to download and update `.3dsx` in place |
 
 ## Installation
 
-1. Console with **Homebrew Launcher** (Luma3DS + boot9strap recommended).
-2. Copy `twitch3ds.3dsx` into `sd:/3ds/`.
-3. **For sound**: the file `sd:/3ds/dspfirm.cdc` must exist. If missing, run the
-   [DSP1](https://github.com/zoogie/DSP1) homebrew once ("Dump DSP firmware") —
-   without it, video plays silent.
-4. Launch *Twitch 3DS* from the Homebrew Launcher (Wi-Fi on).
+1. Prepare a console with **Homebrew Launcher** (**Luma3DS + boot9strap** recommended).
+2. Download `twitch3ds.3dsx` from the [**latest release**](https://github.com/wk0t/Twitch3ds/releases/latest) and copy it to **`sd:/3ds/`**.
+3. **For audio**: ensure **`sd:/3ds/dspfirm.cdc`** exists. If missing, run [**DSP1**](https://github.com/zoogie/DSP1) once (*Dump DSP firmware*) — without it, streams play silent.
+4. Enable Wi-Fi and launch **Twitch 3DS** from the Homebrew Launcher.
 
 ## Controls
 
 | Screen | Input | Action |
-|---|---|---|
-| List | D-Pad up/down | navigate |
-| List | A | play the stream |
-| List | X | refresh |
-| List | Y | search (on-screen keyboard) |
-| List | SELECT | sign in to the Twitch account |
-| List | R | install the update (if available) |
-| Player | B | back to the list |
-| Player | SELECT | show/hide info (quality, buffer) |
-| Player | "Write" button | send a chat message |
-| Everywhere | START | quit (from the lists) |
+| :--- | :--- | :--- |
+| **List** | `D-Pad` Up / Down | Navigate streams |
+| **List** | `A` | Play selected stream |
+| **List** | `X` | Refresh stream list |
+| **List** | `Y` | Search (on-screen keyboard) |
+| **List** | `SELECT` | Sign in to Twitch account (device code) |
+| **List** | `R` | Install available update |
+| **Player** | `B` | Return to stream list |
+| **Player** | `SELECT` | Toggle overlay (quality, buffer info) |
+| **Player** | Touch **"Write"** | Send a chat message |
+| **Lists** | `START` | Quit to Homebrew Launcher |
 
-## Signing in (to write in chat)
+## Signing In (to write in chat)
 
-Reading the chat works without an account. To **write**, sign in directly from
-the app, safely (Twitch's official "device" method):
+Reading chat requires no account. To send messages, sign in using Twitch's official **device authorization** flow:
 
-1. On the home screen, press **SELECT**.
-2. The app shows a **code** (e.g. `GNSLNMLF`).
-3. On your phone or PC, go to **twitch.tv/activate**, sign in
-   (with your **2FA as usual** — handled by Twitch, **never** by the app) and
-   enter the code.
-4. The app detects the authorization and saves the session: the
-   "Write" button becomes active in the chat.
+1. On the home screen, press **`SELECT`**.
+2. Note the short **code** displayed on screen (e.g. `GNSLNMLF`).
+3. On your phone or PC, open **`twitch.tv/activate`**, sign in (including **2FA**, handled directly by Twitch), and enter the code.
+4. Twitch 3DS detects the authorization and saves your session — the **"Write"** button unlocks automatically.
 
-> Your password and 2FA **never** go through the console: login happens entirely
-> on Twitch's website. The app only receives a chat-scoped token
-> (`chat:read` + `chat:edit`), stored in `sd:/3ds/twitch3ds/config.ini`.
+> [!NOTE]
+> Your password and 2FA **never** pass through the console. The app only stores a chat-scoped OAuth token (`chat:read` + `chat:edit`) in `sd:/3ds/twitch3ds/config.ini`.
 
-### Manual configuration (optional)
+<details>
+<summary><strong>Manual <code>config.ini</code> reference (optional)</strong></summary>
 
-`sd:/3ds/twitch3ds/config.ini` can also be edited by hand:
+<br/>
+
+Path: `sd:/3ds/twitch3ds/config.ini`
 
 ```ini
 username=YourTwitchName
@@ -68,92 +89,96 @@ quality=160p
 volume=100
 ```
 
-`quality` accepts `160p`, `360p`, `480p` or `audio_only`.
-On weak Wi-Fi, `160p` (the default) is the most reliable; `480p` needs a very
-good connection and pushes the decoder hard.
+`quality` accepts `160p` (default, most reliable on weak Wi-Fi), `360p`, `480p` (requires strong Wi-Fi), or `audio_only`.
 
-## Updates
+</details>
 
-At startup, the app checks whether a newer version exists in the
-[GitHub releases](https://github.com/wk0t/Twitch3ds/releases). If so, a green
-"Update available" banner shows on the home screen — press **R** to download
-and replace the `.3dsx` automatically, then restart the app.
+## Technical Architecture
 
-You can also grab the latest version manually from the releases page.
+```mermaid
+flowchart LR
+    NET["net_http.c\nlibcurl + mbedtls"] --> TW["twitch.c + hls.c\nGQL API & HLS Playlist"]
+    TW --> DEMUX["ts_demux.c\nMPEG-TS (Core 2)"]
+    DEMUX -->|H.264 AU| MVD["video_mvd.c\nHardware MVDSTD"]
+    DEMUX -->|ADTS AAC| AAC["audio_aac.c\nHelix Fixed-Point"]
+    MVD --> TOP["Top Screen\ncitro2d (60 fps UI)"]
+    AAC -->|Master A/V clock| NDSP["ndsp Audio Ring"]
+    IRC["irc.c\nIRCv3 Chat"] --> BOT["Bottom Screen\nTouch UI & Chat"]
+```
 
-## Building from source
+| Module | Role |
+| :--- | :--- |
+| `source/net_http.c` | HTTPS via `libcurl` + `mbedtls` (Mozilla CA bundle embedded in `romfs`) |
+| `source/twitch.c` | Unofficial GQL API (web player public `client-id`) + Usher HLS |
+| `source/hls.c` | Live media playlist parser |
+| `source/ts_demux.c` | MPEG-TS demuxer (dynamic PAT/PMT, PES &rarr; H.264 AU + ADTS AAC) |
+| `source/video_mvd.c` | Hardware H.264 decoding (`MVDSTD`) &rarr; `citro2d` texture (New 3DS) |
+| `source/audio_aac.c` | AAC-LC decoding (Helix, fixed-point ARM) &rarr; `ndsp`; master A/V clock |
+| `source/player.c` | Orchestration: worker thread on New 3DS **Core 2** + audio clock sync |
+| `source/irc.c` | IRC chat (IRCv3 tags, `PING`/`PONG`, reconnect) |
+| `source/ui/` | `citro2d` scenes (home, search, player) |
 
-Prerequisites: [devkitPro](https://devkitpro.org/wiki/Getting_Started) with
-devkitARM, libctru, citro2d/citro3d and the portlibs `3ds-curl`, `3ds-mbedtls`,
-`3ds-zlib`, `3ds-libjpeg-turbo`:
+### New 3DS Hardware Optimization
+
+- Enables **804 MHz** CPU clock (`osSetSpeedupEnable`).
+- Offloads H.264 decoding to the dedicated **MVD hardware block** (zero CPU video decode load).
+- Pins the heavy pipeline (HTTP download + MPEG-TS demux + AAC decode) to the New 3DS's exclusive **Core 2**, leaving the app core dedicated to the 60 fps UI.
+
+## Building from Source
+
+Requires [**devkitPro**](https://devkitpro.org/wiki/Getting_Started) (`devkitARM`, `libctru`, `citro2d`/`citro3d`, and portlibs):
 
 ```bash
 pacman -S 3ds-dev 3ds-curl 3ds-mbedtls 3ds-zlib 3ds-libjpeg-turbo
 make
 ```
 
-The `twitch3ds.3dsx` is produced at the repo root.
-
-## Technical architecture
-
-| Module | Role |
-|---|---|
-| `source/net_http.c` | HTTPS via libcurl + mbedtls (Mozilla CA bundle embedded in romfs) |
-| `source/twitch.c` | unofficial GQL API (web player's public client-id) + usher HLS |
-| `source/hls.c` | live media playlist parser |
-| `source/ts_demux.c` | MPEG-TS demuxer (dynamic PAT/PMT, PES -> H.264 AU + ADTS AAC) |
-| `source/video_mvd.c` | hardware H.264 decoding MVDSTD -> citro2d texture (New 3DS) |
-| `source/audio_aac.c` | AAC-LC decoding (Helix, fixed-point ARM) -> ndsp; master A/V clock |
-| `source/player.c` | orchestration: download thread (core 2 of the New 3DS) + sync on the audio clock |
-| `source/irc.c` | IRC chat (IRCv3 tags, PING/PONG, reconnect) |
-| `source/ui/` | citro2d scenes (home, search, player) |
+Outputs `twitch3ds.3dsx` at the repository root.
 
 ## Troubleshooting
 
-| What you see | Why | What to do |
-|---|---|---|
-| "Network error (...)" on the home screen | Wi-Fi off or network issue | Check that Wi-Fi is on. The code in parentheses helps (see below) |
-| Error mentioning `SSL` / `certificate` | **Console date/time is wrong** -> TLS certificate rejected | Fix the date in *System Settings -> Other Settings -> Date and Time* |
-| Mute video (picture OK, no sound) | `sd:/3ds/dspfirm.cdc` missing | Run [DSP1](https://github.com/zoogie/DSP1) once to dump the DSP firmware |
-| No picture, just the name + "Playing..." | Console without the MVD chip (Old 3DS / 2DS), or MVD unavailable -> audio-only mode | Normal on Old 3DS/2DS. On New 3DS/2DS, retry |
-| Freezes or cuts after a few seconds | Wi-Fi too slow for the chosen quality | Switch to `160p` (`quality=160p` in `config.ini`) |
-| Stuttering picture / video lagging behind audio | 480p too heavy for the connection / console | Pick `160p` or `360p` |
-| Chat shows "Connecting to chat..." then "Disconnected" in a loop | The network blocks port 6667 (IRC) — rare, mostly on mobile hotspot | Try another Wi-Fi |
-| "Read-only" button in the chat | Not signed in, or token expired | **SELECT** on the home screen to (re)sign in |
-| "Stream ended / offline" | The channel is not live | Pick a stream that is actually live |
-| Login: "Code expired" | Took too long to authorize on twitch.tv/activate | Press **SELECT** again and authorize faster |
-| Login: "login not found" | Network issue while validating the token | Retry |
-| Update: "Update download failed" | Network cut during the download | Retry, or download the `.3dsx` manually from the [Releases](https://github.com/wk0t/Twitch3ds/releases) page |
-| Nothing displays / invisible text (emulator) | Missing system files (font) | Fine on real hardware; on an emulator you must provide the system files. Video does **not** work on emulators (MVD is not emulated) |
+<details>
+<summary><strong>Common errors &amp; network error code reference</strong></summary>
 
-### Decoding the "Network error (...)" code
+<br/>
 
-- **-6 / -7** -> DNS or connection impossible (Wi-Fi?)
-- **-28** -> timeout (slow network)
-- **-35 / -60** -> TLS / certificate problem (most often: **console date** to fix)
-- **-403 / -429** -> Twitch refused the request (retry a bit later)
+| Symptom | Cause | Fix |
+| :--- | :--- | :--- |
+| `Network error (...)` on home screen | Wi-Fi off or network failure | Check Wi-Fi and inspect code below |
+| Error mentioning `SSL` / `certificate` | **Console date/time is wrong** | Set correct date in *System Settings &rarr; Other Settings &rarr; Date and Time* |
+| Mute video (picture OK, no sound) | `sd:/3ds/dspfirm.cdc` missing | Run [DSP1](https://github.com/zoogie/DSP1) once to dump DSP firmware |
+| No picture, only name + `"Playing..."` | Old 3DS / 2DS (no MVD) or MVD busy | Expected on Old 3DS/2DS; retry on New 3DS/2DS |
+| Freezes or cuts after a few seconds | Wi-Fi too slow for quality | Set `quality=160p` in `config.ini` |
+| Stuttering / video lagging behind audio | `480p` too heavy for link / decoder | Switch to `160p` or `360p` |
+| Chat loops *Connecting* / *Disconnected* | Port `6667` (IRC) blocked (e.g. mobile hotspot) | Try another Wi-Fi network |
+| `"Read-only"` button in chat | Not signed in or expired token | Press **`SELECT`** on home screen to sign in |
+| `"Stream ended / offline"` | Channel is not live | Pick an active live stream |
+| Login: `"Code expired"` | Authorization took too long | Press **`SELECT`** again and approve faster |
+| Login: `"login not found"` | Transient token validation error | Retry |
+| Update: `"Update download failed"` | Connection dropped mid-download | Retry or copy `.3dsx` manually from [Releases](https://github.com/wk0t/Twitch3ds/releases) |
+| Invisible text / no video on emulator | Missing system font; MVD not emulated | Use real hardware (video requires physical MVD) |
 
-## Known limitations
+**Network error codes:**
+- **`-6` / `-7`** — DNS or connection failed (check Wi-Fi)
+- **`-28`** — Timeout (slow network)
+- **`-35` / `-60`** — TLS / certificate rejected (almost always **wrong console date**)
+- **`-403` / `-429`** — Rate-limited or refused by Twitch (retry later)
 
-- Chat emotes are shown as text (no emote images).
-- VODs and clips are not supported (live only).
-- On Old 3DS/2DS: audio only.
-- The first connection to a channel takes a few seconds (token + playlist + buffer).
+</details>
 
-## Credits
+### Known Limitations
 
-- AAC decoder: [Helix AAC](https://en.wikipedia.org/wiki/Helix_Universal_Server) (RealNetworks, RPSL)
-  via [ESP8266Audio](https://github.com/earlephilhower/ESP8266Audio)
-- JSON: [cJSON](https://github.com/DaveGamble/cJSON) (MIT)
-- CA: Mozilla bundle via [curl.se](https://curl.se/docs/caextract.html)
-- Toolchain: [devkitPro](https://devkitpro.org) (libctru, citro2d, portlibs)
+- Chat emotes render as text (no emote images).
+- Live streams only (no VODs or clips).
+- Old 3DS / 2DS runs in audio-only mode.
+- Initial channel tune-in takes a few seconds (token + playlist + ring buffer).
 
-## New 3DS performance
+## Credits & License
 
-To make the most of the New 3DS/2DS, the app:
-- enables **804 MHz** mode (`osSetSpeedupEnable`);
-- decodes H.264 video on the **hardware MVD chip** (no video CPU load);
-- places the heavy thread (network + demux + AAC decoding) on the New 3DS's
-  exclusive **core 2**, leaving the application core to the 60 fps UI.
+- **AAC decoder**: [Helix AAC](https://en.wikipedia.org/wiki/Helix_Universal_Server) (RealNetworks, RPSL) via [ESP8266Audio](https://github.com/earlephilhower/ESP8266Audio)
+- **JSON**: [cJSON](https://github.com/DaveGamble/cJSON) (MIT)
+- **CA bundle**: Mozilla extract via [curl.se](https://curl.se/docs/caextract.html)
+- **Toolchain**: [devkitPro](https://devkitpro.org) (`libctru`, `citro2d`, portlibs)
+- **Changelog**: see [`CHANGELOG.md`](CHANGELOG.md)
 
-Not affiliated with Twitch/Amazon or Nintendo.
+Licensed under [MIT](LICENSE). Not affiliated with Twitch / Amazon or Nintendo.

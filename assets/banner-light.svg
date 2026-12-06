@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="Twitch 3DS">
+  <defs>
+    <clipPath id="clip-t3ds-light">
+      <rect x="0.5" y="0.5" width="1279" height="319" rx="14"/>
+    </clipPath>
+    <pattern id="grid-t3ds-light" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#0d1117" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow-t3ds-light" cx="78%" cy="46%" r="44%">
+      <stop offset="0%" stop-color="#7e22ce" stop-opacity="0.09"/>
+      <stop offset="65%" stop-color="#0891b2" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentbar-t3ds-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7e22ce"/>
+      <stop offset="55%" stop-color="#0891b2"/>
+      <stop offset="100%" stop-color="#0891b2" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#clip-t3ds-light)">
+    <rect width="1280" height="320" fill="#ffffff"/>
+    <rect width="1280" height="320" fill="url(#grid-t3ds-light)"/>
+    <rect width="1280" height="320" fill="url(#glow-t3ds-light)"/>
+    <!-- Top accent line -->
+    <rect x="0" y="0" width="1280" height="3" fill="url(#accentbar-t3ds-light)"/>
+    <!-- Left subtle vertical index rule -->
+    <line x1="28" y1="32" x2="28" y2="288" stroke="#d0d7de" stroke-width="1"/>
+    <rect x="26" y="42" width="4" height="24" rx="2" fill="#7e22ce"/>
+
+    <!-- Subtle right technical divider -->
+    <line x1="726" y1="28" x2="726" y2="292" stroke="#d0d7de" stroke-width="1" stroke-dasharray="4 4"/>
+
+    <!-- Eyebrow row -->
+    <circle cx="64" cy="49" r="3.5" fill="#7e22ce"/>
+    <text x="76" y="53" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#7e22ce">NINTENDO 3DS HOMEBREW // DEVKITARM</text>
+    <text x="698" y="53" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" letter-spacing="0.8" fill="#6e7781">NEW 3DS / 2DS · v1.0.0</text>
+    
+
+    <!-- Title & Subtitle -->
+        <text x="58" y="128" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="48" font-weight="700" letter-spacing="-0.8" fill="#1f2328">Twitch 3DS</text>
+        <text x="58" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#57606a">Live Twitch client for New Nintendo 3DS / New 2DS with hardware H.264</text>
+    <text x="58" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#57606a">video decoding (MVD), fixed-point AAC audio and dual-screen IRC chat.</text>
+
+    <!-- Metadata pills -->
+    <rect x="58" y="250" width="67" height="26" rx="5" fill="#7e22ce" fill-opacity="0.09" stroke="#7e22ce" stroke-opacity="0.55" stroke-width="1"/>
+  <text x="91.5" y="267" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="600" letter-spacing="0.4" fill="#7e22ce">v1.0.0</text>
+  <rect x="135" y="250" width="103" height="26" rx="5" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+  <text x="186.5" y="267" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="500" letter-spacing="0.3" fill="#24292f">C / LIBCTRU</text>
+  <rect x="248" y="250" width="88" height="26" rx="5" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+  <text x="292.0" y="267" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="500" letter-spacing="0.3" fill="#24292f">H.264 MVD</text>
+  <rect x="346" y="250" width="88" height="26" rx="5" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+  <text x="390.0" y="267" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="500" letter-spacing="0.3" fill="#24292f">LIVE CHAT</text>
+  <rect x="444" y="250" width="56" height="26" rx="5" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+  <text x="472.0" y="267" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="500" letter-spacing="0.3" fill="#24292f">MIT</text>
+
+    <!-- Custom vector artwork (x: 748..1244, y: 24..296) -->
+    
+    <g>
+      <!-- Top shell (New 3DS wide screen) -->
+      <rect x="812" y="24" width="372" height="136" rx="14" fill="#f6f8fa" stroke="#afb8c1" stroke-width="1.5"/>
+      <!-- Speakers -->
+      <circle cx="834" cy="76" r="2.2" fill="#6e7781"/>
+      <circle cx="834" cy="90" r="2.2" fill="#6e7781"/>
+      <circle cx="834" cy="104" r="2.2" fill="#6e7781"/>
+      <circle cx="1162" cy="76" r="2.2" fill="#6e7781"/>
+      <circle cx="1162" cy="90" r="2.2" fill="#6e7781"/>
+      <circle cx="1162" cy="104" r="2.2" fill="#6e7781"/>
+
+      <!-- Top 16:9 screen -->
+      <rect x="854" y="38" width="288" height="108" rx="4" fill="#120d1d" stroke="#7e22ce" stroke-width="1.4"/>
+      <rect x="866" y="48" width="44" height="17" rx="3" fill="#ef4444"/>
+      <text x="888" y="60" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" font-weight="700" fill="#ffffff">LIVE</text>
+      <text x="920" y="60" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" fill="#d8b4fe">H.264 MVD · 480p · AAC</text>
+      <!-- Play triangle / stream frame -->
+      <polygon points="984,74 984,112 1016,93" fill="#7e22ce" fill-opacity="0.85"/>
+      <!-- Audio waveform bars -->
+      <rect x="868" y="122" width="12" height="10" rx="1" fill="#0891b2" fill-opacity="0.7"/>
+      <rect x="884" y="114" width="12" height="18" rx="1" fill="#7e22ce" fill-opacity="0.8"/>
+      <rect x="900" y="118" width="12" height="14" rx="1" fill="#0891b2" fill-opacity="0.7"/>
+      <rect x="916" y="124" width="12" height="8" rx="1" fill="#7e22ce" fill-opacity="0.6"/>
+      <text x="1130" y="131" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9" fill="#a5f3fc">804 MHz · CORE 2</text>
+
+      <!-- Hinge -->
+      <rect x="822" y="160" width="352" height="10" rx="5" fill="#eef2f6" stroke="#afb8c1" stroke-width="1"/>
+
+      <!-- Bottom shell (touch screen + buttons) -->
+      <rect x="812" y="170" width="372" height="126" rx="14" fill="#f6f8fa" stroke="#afb8c1" stroke-width="1.5"/>
+      <!-- Left stick / D-pad -->
+      <circle cx="850" cy="208" r="14" fill="#eef2f6" stroke="#afb8c1" stroke-width="1.2"/>
+      <rect x="845" y="236" width="10" height="30" rx="2" fill="#eef2f6" stroke="#afb8c1" stroke-width="1"/>
+      <rect x="835" y="246" width="30" height="10" rx="2" fill="#eef2f6" stroke="#afb8c1" stroke-width="1"/>
+
+      <!-- Bottom 4:3 touch screen (IRC chat) -->
+      <rect x="892" y="182" width="212" height="102" rx="4" fill="#ffffff" stroke="#afb8c1" stroke-width="1"/>
+      <rect x="892" y="182" width="212" height="20" rx="4" fill="#eef2f6"/>
+      <text x="902" y="196" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.5" font-weight="600" fill="#7e22ce">IRC CHAT // #channel</text>
+      <text x="902" y="216" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.5" fill="#0891b2">viewer1:</text>
+      <text x="948" y="216" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.5" fill="#24292f">smooth on n3DS</text>
+      <text x="902" y="232" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.5" fill="#7e22ce">wk0t:</text>
+      <text x="932" y="232" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.5" fill="#24292f">hardware MVD active</text>
+      <text x="902" y="248" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.5" fill="#34d399">mod:</text>
+      <text x="927" y="248" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.5" fill="#24292f">oauth device login</text>
+      <rect x="900" y="260" width="150" height="16" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+      <text x="907" y="271" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8" fill="#6e7781">Send a message...</text>
+      <rect x="1055" y="260" width="41" height="16" rx="3" fill="#7e22ce"/>
+      <text x="1075.5" y="271" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8" font-weight="700" fill="#ffffff">Write</text>
+
+      <!-- Right ABXY buttons -->
+      <circle cx="1146" cy="204" r="7" fill="#eef2f6" stroke="#60a5fa" stroke-width="1.2"/>
+      <circle cx="1162" cy="220" r="7" fill="#eef2f6" stroke="#ef4444" stroke-width="1.2"/>
+      <circle cx="1130" cy="220" r="7" fill="#eef2f6" stroke="#22c55e" stroke-width="1.2"/>
+      <circle cx="1146" cy="236" r="7" fill="#eef2f6" stroke="#eab308" stroke-width="1.2"/>
+      <circle cx="1132" cy="264" r="4" fill="#afb8c1"/>
+      <circle cx="1152" cy="264" r="4" fill="#afb8c1"/>
+    </g>
+  </g>
+
+  <!-- Crisp outer border -->
+  <rect x="0.5" y="0.5" width="1279" height="319" rx="14" fill="none" stroke="#d0d7de" stroke-width="1"/>
+</svg>
